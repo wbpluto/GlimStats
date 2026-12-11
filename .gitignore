@@ -1,0 +1,23 @@
+# Local signing material must not enter a public repository.
+.private/
+*.p12
+*.jks
+*.keystore
+# Downloadable SDK and generated outputs.
+tools/android-compat/
+app/build/
+bridge/build/
+bridge/collector.dex
+*.apk
+*.idsig
+__pycache__/
+*.pyc
+.DS_Store
+# Device dumps/screenshots and historical local records are kept locally.
+records/
+# Private project memory and local contributor instructions.
+PROJECT_MEMORY.md
+AGENTS.md
+# Release assets are attached to GitHub Releases, not source commits.
+app/glimstats-*-source.zip
+dist/

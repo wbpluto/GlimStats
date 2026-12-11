@@ -1,0 +1,23 @@
+GlimStats — Lightweight Android performance overlay
+Copyright (C) 2026 wbpluto and GlimStats contributors
+
+GlimStats is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version (GPL-3.0-or-later).
+It is distributed without any warranty; without even the implied warranty of merchantability or fitness for a particular purpose. The full license follows and is included in assets/COPYING.txt.
+
+Source and corresponding release source archives:
+https://github.com/wbpluto/GlimStats
+Build and library replacement instructions: app/RELINKING.md in the source tree.
+
+Third-party components retain their original notices and licenses:
+
+SPAKE2-Java
+Copyright 2021 Muntashir Al-Islam
+LGPL-3.0. The upstream project credits EdDSA-Java (CC0) for its derived curve implementation; individual retained source headers also apply.
+https://github.com/MuntashirAkon/spake2-java
+Revision c24e0aaaf51b59f844b49ae4f4e7cc7aae8abc6b
+
+Local modification (2026-12-09): removed diagnostic output of ephemeral secrets and intermediate curve values; protocol logic unchanged.
+
+The complete modified library source, LGPL-3.0 and GPL-3.0 licenses are included in this APK at assets/spake2-source.zip. You may modify and relink this library; reverse engineering for debugging such modifications is permitted. Corresponding GlimStats source and build scripts are published alongside each release.
+
+Wireless pairing protocol: Android Open Source Project (pairing_connection, pairing_auth). No third-party server is used.

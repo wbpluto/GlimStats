@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="app_name">GlimStats</string>
+ <string name="github" translatable="false">Github</string>
+ <string name="github_url" translatable="false">https://github.com/wbpluto/GlimStats</string>
+ <string name="github_copied">No browser available. GitHub link copied.</string>
+ <string name="accessibility_important">Important · Accessibility access</string>
+ <string name="accessibility_reason">Enable GlimStats in Accessibility to display the overlay above other apps. Without this access, the overlay cannot appear. GlimStats does not read screen content or control your device.</string>
+ <string name="accessibility_granted">Accessibility access enabled. The overlay can appear above other apps.</string>
+ <string name="accessibility_unavailable">Open your system settings and enable GlimStats under Accessibility.</string>
+ <string name="about_overlay">Drag the overlay to move it. Updates pause when the screen is off. Network speeds are averaged over each update interval.</string>
+ <string name="keep_one_metric">Keep at least one metric enabled.</string>
+ <string name="metrics">Metrics</string>
+ <string name="cpu_usage">CPU usage</string>
+ <string name="ram_usage">Memory usage</string>
+ <string name="gpu_usage">GPU usage</string>
+ <string name="network_speed">Download / upload speed</string>
+ <string name="battery_level">Battery level</string>
+ <string name="update_interval">Update interval (longer uses fewer resources)</string>
+ <string name="seconds">%1$d s</string>
+ <string name="appearance">Display</string>
+ <string name="overlay_opacity">Overlay opacity (lower is more transparent)</string>
+ <string name="percent" translatable="false">%1$d%%</string>
+ <string name="text_outline">Black text outline</string>
+ <string name="capsule_background">Capsule background</string>
+ <string name="open_accessibility">Open accessibility settings</string>
+ <string name="center_top">Center at top</string>
+ <string name="language">Language</string>
+ <string name="language_english" translatable="false">English</string>
+ <string name="language_chinese" translatable="false">中文</string>
+ <string name="metric_cpu" translatable="false">CPU</string>
+ <string name="metric_ram" translatable="false">RAM</string>
+ <string name="metric_gpu" translatable="false">GPU</string>
+ <string name="metric_network" translatable="false">↓↑</string>
+ <string name="metric_battery">BATT</string>
+ <string name="no_battery">No battery</string>
+ <string name="battery_charging">%1$d%% charging</string>
+ <string name="unavailable" translatable="false">—</string>
+ <string name="reason_access">No read access</string>
+ <string name="reason_no_data">No data</string>
+ <string name="reason_not_supported">Unsupported</string>
+ <string name="reason_gpu_source">Counter unavailable</string>
+ <string name="settings_title">GlimStats %1$s</string>
+ <string name="source_direct">Direct</string>
+ <string name="source_system">System API</string>
+ <string name="source_broadcast">System broadcast</string>
+ <string name="source_root">Root shell</string>
+ <string name="source_bridge">Root helper</string>
+ <string name="source_adb">ADB helper</string>
+ <string name="source_adb_trace">ADB trace · 3 s sample</string>
+ <string name="adb_help">Some counters need extra access. On a non-rooted device, enable USB or wireless debugging and run the activation command from a connected computer. Activate again after reboot. GPU access still depends on the device.</string>
+ <string name="adb_copy">Copy ADB activation command</string>
+ <string name="adb_copied">Command copied. Run it on your connected computer.</string>
+    <string name="source_adb_work">ADB work · 3 s sample</string>
+ <string name="wireless_title">Optional metric access</string>
+ <string name="wireless_setup">Set up on this device</string>
+ <string name="wireless_reconnect">Reconnect</string>
+ <string name="wireless_pair_again">Pair again</string>
+ <string name="wireless_intro">One-time setup: enable Wireless debugging, tap Pair device with pairing code, then enter its six-digit code in the GlimStats notification. Keep the pairing dialog open. After pairing, GlimStats reconnects when needed; if debugging is off, turn it back on.</string>
+ <string name="wireless_help">An enabled CPU or GPU metric cannot be read with the current access. You can set up an optional helper or turn off that metric. GPU support depends on the device.</string>
+ <string name="wireless_paired_help">Pairing saved. If reconnecting fails, enable Wireless debugging in Developer options. Pair again only if this device was forgotten.</string>
+ <string name="wireless_ready">Helper active</string>
+ <string name="wireless_connecting">Connecting…</string>
+ <string name="wireless_pairing">Pairing…</string>
+ <string name="wireless_wait_code">Open the system pairing dialog, then enter its six-digit code here.</string>
+ <string name="wireless_enter_code">Enter code</string>
+ <string name="wireless_code">Six-digit pairing code</string>
+ <string name="wireless_no_pair">Pairing dialog not found. Keep it open and try again.</string>
+ <string name="wireless_bad_code">Enter all six digits.</string>
+ <string name="wireless_pair_failed">Pairing failed. Check the current code and try again.</string>
+ <string name="wireless_pair_timeout">Pairing timed out. Tap Set up to retry.</string>
+ <string name="wireless_retry_help">Could not connect. Enable Wireless debugging, then tap Reconnect.</string>
+ <string name="wireless_cancelled">Setup cancelled</string>
+ <string name="wireless_open_settings">Open wireless debugging</string>
+ <string name="wireless_notifications">Allow notifications to enter the pairing code without closing Settings.</string>
+ <string name="wireless_settings_help">Open Developer options → Wireless debugging. If Developer options is hidden, tap Build number seven times in About phone.</string>
+ <string name="cancel">Cancel</string>
+ <string name="continue_setup">Continue</string>
+ <string name="licenses">Open-source notices</string>
+ <string name="exit">Exit</string>
+ <string name="exit_help">Stops the overlay and collection. To use it again, reopen GlimStats and enable accessibility if asked.</string>
+ <string name="exit_failed">Could not save the exit state. Please try again.</string>
+</resources>

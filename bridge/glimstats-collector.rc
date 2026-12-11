@@ -1,0 +1,10 @@
+# Optional adapter for an already root-capable device without app su.
+service glimstats_collector /system/etc/glimstats/boot-shell /system/etc/glimstats/start.sh
+    user root
+    group root
+    seclabel u:r:adbd:s0
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start glimstats_collector

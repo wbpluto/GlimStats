@@ -1,0 +1,32 @@
+{
+  "repository": "https://github.com/MuntashirAkon/spake2-java",
+  "commit": "c24e0aaaf51b59f844b49ae4f4e7cc7aae8abc6b",
+  "sha256": {
+    "LICENSE": "a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b",
+    "README.md": "094aa8438239eff38f506b9d6c8b5e9fa154e31d235e84150dd26524e2088213",
+    "java/src/main/java/io/github/muntashirakon/crypto/ed25519/Curve.java": "262187119daf2eaa2b4c4a6361658332bc4d4eae16efe69ff277368160285e70",
+    "java/src/main/java/io/github/muntashirakon/crypto/ed25519/Ed25519.java": "ef07e995b61e5367caa3d95fb432318c98c91c36f39a7133e3f187f51fd9bd5b",
+    "java/src/main/java/io/github/muntashirakon/crypto/ed25519/Ed25519CurveParameterSpec.java": "4fbb2b2ca7d0f7eaa21cb0449ddb076caeddea4c2eb5458e7134e4a3d3959109",
+    "java/src/main/java/io/github/muntashirakon/crypto/ed25519/Ed25519Field.java": "c9788fb637260b293b7955e9daef8dd111fd4ae20fa4960aaec17ba19669a231",
+    "java/src/main/java/io/github/muntashirakon/crypto/ed25519/Ed25519FieldElement.java": "abac76aa6eeab1aabe3c52f7e4421fe842884d7c4ffbb5665669b56c2cfda94a",
+    "java/src/main/java/io/github/muntashirakon/crypto/ed25519/Ed25519LittleEndianEncoding.java": "eb414015b6ffababed322299b24e2134a8541c45ae6a0276c6d2087324ca6442",
+    "java/src/main/java/io/github/muntashirakon/crypto/ed25519/FieldElement.java": "65280b5f2e97090b917ee0514370a93b4d87b04c8de29c5d8f879078ed21fbb1",
+    "java/src/main/java/io/github/muntashirakon/crypto/ed25519/GroupElement.java": "e8e6e2819d6097f195dd61cca5d5f31f96ff44ddb8c95dd61ae535f2dff5312b",
+    "java/src/main/java/io/github/muntashirakon/crypto/ed25519/Utils.java": "d50f0f8989d9b63a640ec4a04a4a18238a14c7a7b2cd92dda10b9c744003b247",
+    "java/src/main/java/io/github/muntashirakon/crypto/spake2/Spake2Context.java": "8b760a80d4b9027970859666154274c427e8bcb976e24f44a0278491390958ca",
+    "java/src/main/java/io/github/muntashirakon/crypto/spake2/Spake2Role.java": "1c2dc54edb3504fd96a88cc2c6faae5cf0b3f12458eff490ef6257de8156209b",
+    "java/src/main/java/io/github/muntashirakon/crypto/x25519/x25519Scalar.java": "56f684acd1a57d0b17938ef0350e15260e61695ed47f2d705e286fed91d24e37"
+  },
+  "local_changes": {
+    "date": "2026-12-09",
+    "description": "Remove upstream diagnostic output of ephemeral secrets and intermediate curve values. Protocol logic unchanged.",
+    "files": [
+      "java/src/main/java/io/github/muntashirakon/crypto/spake2/Spake2Context.java",
+      "java/src/main/java/io/github/muntashirakon/crypto/ed25519/GroupElement.java"
+    ]
+  },
+  "modified_sha256": {
+    "java/src/main/java/io/github/muntashirakon/crypto/spake2/Spake2Context.java": "c16fd9b47484da76daa5c82a58a4a49cc23c1e44e3ed7f8a20f5367570d1ce93",
+    "java/src/main/java/io/github/muntashirakon/crypto/ed25519/GroupElement.java": "a011ddcd0b567a94503d53ca6b9cc92362b1824e9c4511d5a2cff592ac8695cc"
+  }
+}
