@@ -280,6 +280,16 @@ public final class LanguageProbe extends Instrumentation {
    check(card.getVisibility()==View.GONE,"unknown metrics do not show activation card");
    MetricAvailability.update("cpu",R.string.reason_access,0);
    check(card.getVisibility()==View.VISIBLE,"actual enabled read failure offers optional access");
+   if(android.os.Build.VERSION.SDK_INT>=30){
+    View network=(View)get(activity,"wirelessNetwork");
+    check(network.getVisibility()==View.GONE,"network setting is not an upfront permission request");
+    java.lang.reflect.Field hint=WirelessActivation.class.getDeclaredField("networkHelp");hint.setAccessible(true);hint.setBoolean(null,true);
+    java.lang.reflect.Method changed=WirelessActivation.class.getDeclaredMethod("changed",int.class);changed.setAccessible(true);changed.invoke(null,R.string.wireless_network_help);
+    check(network.getVisibility()==View.VISIBLE&&network.hasOnClickListeners(),"connect failure exposes targeted settings entry");
+    check(((TextView)get(activity,"wirelessStatus")).getText().toString().equals(activity.getString(R.string.wireless_network_help)),"network guidance localized");
+    hint.setBoolean(null,false);changed.invoke(null,0);
+    check(network.getVisibility()==View.GONE,"cleared failure removes network entry");
+   }
    android.widget.Switch cpu=findSwitch(activity.getWindow().getDecorView(),activity.getString(R.string.cpu_usage)+" ("+activity.getString(R.string.reason_access)+")");
    cpu.performClick();check(card.getVisibility()==View.GONE,"turning off failing metric immediately hides access card");
    cpu.performClick();check(card.getVisibility()==View.VISIBLE,"re-enabled missing metric restores optional card");

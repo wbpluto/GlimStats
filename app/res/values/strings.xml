@@ -71,6 +71,8 @@
  <string name="wireless_pair_failed">Pairing failed. Check the current code and try again.</string>
  <string name="wireless_pair_timeout">Pairing timed out. Tap Set up to retry.</string>
  <string name="wireless_retry_help">Could not connect. Enable Wireless debugging, then tap Reconnect.</string>
+ <string name="wireless_network_help">Cannot reach debugging on this phone. Check that Wireless debugging is on. In GlimStats network settings, allow network access if blocked, then return and retry. Pairing uses only this phone; no internet server is contacted.</string>
+ <string name="wireless_network_settings">App network settings</string>
  <string name="wireless_cancelled">Setup cancelled</string>
  <string name="wireless_open_settings">Open wireless debugging</string>
  <string name="wireless_notifications">Allow notifications to enter the pairing code without closing Settings.</string>

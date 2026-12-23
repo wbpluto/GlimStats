@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.wbpluto.glimstats" android:versionCode="26" android:versionName="1.7.5">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.wbpluto.glimstats" android:versionCode="27" android:versionName="1.7.6">
  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="28"/>
  <uses-permission android:name="android.permission.INTERNET"/>
  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>

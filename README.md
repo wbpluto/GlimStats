@@ -41,7 +41,7 @@ python3 tools/activate-adb.py --serial YOUR_ADB_SERIAL
 
 The optional [administrator collector](bridge/README.md) is for devices that already have the necessary Root environment. It does not grant Root to an ordinary app.
 
-A system policy that denies all network access to GlimStats can also block its local pairing connection. The app does not bypass that policy or request unrelated privileges. An already-authorized computer can still start the helper over wireless ADB; local pairing remains unavailable until the system restriction is removed.
+A system policy that denies all network access to GlimStats can also block its local pairing connection. In the 1.7.6 source, a failed local connection offers **App network settings**: allow network access for GlimStats if blocked, return and retry setup. The app opens its own data/network settings, with app details as a fallback. It cannot silently override a user or administrator policy; no new permission or background listener is added. The global network protection can remain on. Connection timeouts can also mean wireless debugging is off or its port changed, so the message does not claim a firewall was detected. See [network-access validation](docs/NETWORK-ACCESS.md).
 
 ## Compatibility and validation
 

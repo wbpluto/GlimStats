@@ -26,7 +26,7 @@ public final class MainActivity extends Activity {
  private TextView description;
  private LinearLayout adbHelp;
  private TextView wirelessStatus;
- private Button wirelessStart,wirelessSettings,wirelessPairAgain;
+ private Button wirelessStart,wirelessSettings,wirelessPairAgain,wirelessNetwork;
  private boolean awaitingNotifications;
  private final Runnable activationObserver=()->refreshMetricNotes();
  private final AdbBridge.Listener collectorObserver=new AdbBridge.Listener(){public void attached(){refreshMetricNotes();}public void gpuReady(){}};
@@ -45,6 +45,7 @@ public final class MainActivity extends Activity {
     wirelessStart.setVisibility(paired&&AdbBridge.connected()?android.view.View.GONE:android.view.View.VISIBLE);
     wirelessSettings.setVisibility(paired&&!AdbBridge.connected()?android.view.View.VISIBLE:android.view.View.GONE);
     wirelessPairAgain.setVisibility(paired&&!AdbBridge.connected()?android.view.View.VISIBLE:android.view.View.GONE);wirelessPairAgain.setEnabled(!busy);
+    wirelessNetwork.setVisibility(WirelessActivation.networkHelp()?android.view.View.VISIBLE:android.view.View.GONE);
    }
   }
   for(String key:metricSwitches.keySet())metricSwitches.get(key).setText(MetricAvailability.label(this,metricLabels.get(key),key));
@@ -154,6 +155,14 @@ public final class MainActivity extends Activity {
  }
  private void preparePair(){if(!WirelessActivation.needsAccess(this))return;new android.app.AlertDialog.Builder(this).setTitle(R.string.wireless_title).setMessage(R.string.wireless_intro)
   .setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.continue_setup,(d,w)->startPair()).show();}
+ private void openNetworkSettings(){
+  WirelessActivation.cancel();
+  Uri app=Uri.parse("package:"+getPackageName());
+  try{startActivity(new Intent(Settings.ACTION_IGNORE_BACKGROUND_DATA_RESTRICTIONS_SETTINGS,app));return;}
+  catch(ActivityNotFoundException|SecurityException ignored){}
+  try{startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,app));}
+  catch(ActivityNotFoundException|SecurityException ignored){Toast.makeText(this,R.string.wireless_network_help,Toast.LENGTH_LONG).show();}
+ }
  private void startPair(){
   if(!WirelessActivation.needsAccess(this)){awaitingNotifications=false;refreshMetricNotes();return;}
   PairingService.channel(this);
@@ -171,6 +180,7 @@ public final class MainActivity extends Activity {
    wirelessStart=new Button(this);wirelessStart.setOnClickListener(v->{if(WirelessActivation.paired(this))WirelessActivation.begin(this,false);else preparePair();});adbHelp.addView(wirelessStart);
    wirelessSettings=new Button(this);wirelessSettings.setText(R.string.wireless_open_settings);wirelessSettings.setOnClickListener(v->openWirelessSettings());adbHelp.addView(wirelessSettings);
    wirelessPairAgain=new Button(this);wirelessPairAgain.setText(R.string.wireless_pair_again);wirelessPairAgain.setOnClickListener(v->preparePair());adbHelp.addView(wirelessPairAgain);
+   wirelessNetwork=new Button(this);wirelessNetwork.setText(R.string.wireless_network_settings);wirelessNetwork.setOnClickListener(v->openNetworkSettings());adbHelp.addView(wirelessNetwork);
   }else{
    TextView help=new TextView(this);help.setText(R.string.adb_help);help.setTextSize(14);adbHelp.addView(help);
    Button activate=new Button(this);activate.setText(R.string.adb_copy);activate.setOnClickListener(v->{

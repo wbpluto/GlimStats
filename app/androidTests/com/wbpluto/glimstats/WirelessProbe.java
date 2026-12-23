@@ -44,6 +44,11 @@ public final class WirelessProbe extends Instrumentation {
   Method read=LocalAdb.class.getDeclaredMethod("pairRead",DataInputStream.class,int.class,int.class);read.setAccessible(true);
   for(byte[] frame:new byte[][]{{2,0,0,0,0,32},{1,1,0,0,0,32},{1,0,127,-1,-1,-1}}){boolean rejected=false;try{read.invoke(null,new DataInputStream(new ByteArrayInputStream(frame)),0,32);}catch(InvocationTargetException expected){rejected=expected.getCause() instanceof IOException;}check(rejected,"malformed or oversized frame rejected");}
   runOnMainSync(()->{first.cancel();second.cancel();});first.close();second.close();
+  check(WirelessActivation.networkFailure("connect",new java.net.SocketTimeoutException()),"connect timeout offers network settings");
+  check(WirelessActivation.networkFailure("connect",new java.net.SocketException("Permission denied")),"connect denial offers network settings");
+  check(!WirelessActivation.networkFailure("tls",new java.net.SocketTimeoutException()),"TLS timeout is not diagnosed as a firewall");
+  check(!WirelessActivation.networkFailure("authorize",new javax.net.ssl.SSLProtocolException("unpaired")),"unpaired identity is not diagnosed as a firewall");
+  check(!WirelessActivation.networkFailure("peer",new IOException("wrong code")),"bad pairing code is not diagnosed as a firewall");
   accessPolicy(c);
   runOnMainSync(()->MetricAvailability.update("cpu",R.string.reason_access,0));
   runOnMainSync(()->WirelessActivation.begin(c,false));check(WirelessActivation.busy(),"bounded discovery starts");
