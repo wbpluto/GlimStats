@@ -23,6 +23,7 @@
  <string name="capsule_background">胶囊状背景</string>
  <string name="open_accessibility">打开无障碍服务设置</string>
  <string name="center_top">顶部居中</string>
+ <string name="position_locked">锁定位置 · 触摸穿透</string>
  <string name="language">语言</string>
  <string name="no_battery">无电池</string>
  <string name="battery_charging">%1$d%% 充电</string>

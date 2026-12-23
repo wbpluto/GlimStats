@@ -134,6 +134,18 @@ public final class PerfService extends AccessibilityService implements SharedPre
  private int dp(float v){return Math.round(v*getResources().getDisplayMetrics().density);}
  private long interval(){int n=prefs.getInt("interval",10);return(n==1||n==5||n==30?n:10)*1000L;}
  private TextView text(int color){TextView t=new OutlinedTextView(localized,prefs.getBoolean("outline",false),DisplaySettings.OUTLINE_PX);t.setTextSize(MetricLayout.TEXT_SP);t.setSingleLine(true);t.setEllipsize(null);t.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));t.setTextColor(color);return t;}
+ private boolean positionLocked(){return prefs.getBoolean("position_locked",false);}
+ private void savePosition(){
+  prefs.unregisterOnSharedPreferenceChangeListener(this);
+  prefs.edit().putBoolean("centered",false).putInt("x",lp.x).putInt("y",lp.y).commit();
+  prefs.registerOnSharedPreferenceChangeListener(this);
+ }
+ private void updatePositionLock(){
+  if(panel==null||lp==null)return;
+  if(positionLocked()){savePosition();lp.flags|=WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;}
+  else lp.flags&=~WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
+  wm.updateViewLayout(panel,lp);
+ }
  private void metric(String key,String label,int color){
   if(!enabled(key))return;
   TextView value=text(color);panel.addView(value);values.put(key,value);labels.put(key,label+" ");
@@ -147,6 +159,7 @@ public final class PerfService extends AccessibilityService implements SharedPre
   if(prefs.getBoolean("capsule",true)){GradientDrawable bg=new GradientDrawable();bg.setColor(0xdd0c131e);bg.setCornerRadius(dp(100));bg.setStroke(dp(1),0xff293747);panel.setBackground(bg);}
   metric("cpu",localized.getString(R.string.metric_cpu),0xff40caff);metric("ram",localized.getString(R.string.metric_ram),0xff40deb0);metric("gpu",localized.getString(R.string.metric_gpu),0xffc9a4ff);metric("net",localized.getString(R.string.metric_network),0xffadd5ff);metric("battery",localized.getString(R.string.metric_battery),0xffffd078);
   lp=new WindowManager.LayoutParams(-2,-2,WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL|WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,PixelFormat.TRANSLUCENT);
+  if(positionLocked())lp.flags|=WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
   boolean centered=prefs.getBoolean("centered",!prefs.contains("x"));
   lp.gravity=Gravity.TOP|Gravity.LEFT;lp.setTitle(getString(R.string.app_name));
   int opacity=prefs.getInt("opacity",100);lp.alpha=(opacity==25||opacity==50||opacity==75?opacity:100)/100f;
@@ -155,10 +168,13 @@ public final class PerfService extends AccessibilityService implements SharedPre
   // Geometry is updated only when content dimensions or display configuration change.
   lp.x=centered?Math.max(0,(dm.widthPixels-panel.getMeasuredWidth())/2):Math.max(0,Math.min(dm.widthPixels-panel.getMeasuredWidth(),prefs.getInt("x",0)));
   lp.y=centered?0:Math.max(0,Math.min(dm.heightPixels-panel.getMeasuredHeight(),prefs.getInt("y",dp(8))));
+  // Explicit Center at top also works while locked; freeze the resulting position.
+  if(positionLocked()&&centered)savePosition();
   panel.setOnTouchListener(new View.OnTouchListener(){float sx,sy;int ox,oy;boolean moved;public boolean onTouch(View v,MotionEvent e){
+   if(positionLocked()){moved=false;return false;}
    if(e.getAction()==MotionEvent.ACTION_DOWN){sx=e.getRawX();sy=e.getRawY();int[] xy=new int[2];panel.getLocationOnScreen(xy);ox=xy[0];oy=xy[1];moved=false;return true;}
    if(e.getAction()==MotionEvent.ACTION_MOVE){if(!moved&&Math.hypot(e.getRawX()-sx,e.getRawY()-sy)<ViewConfiguration.get(PerfService.this).getScaledTouchSlop())return true;moved=true;lp.gravity=Gravity.TOP|Gravity.LEFT;lp.x=Math.max(0,Math.min(dm.widthPixels-panel.getWidth(),ox+(int)(e.getRawX()-sx)));lp.y=Math.max(0,Math.min(dm.heightPixels-panel.getHeight(),oy+(int)(e.getRawY()-sy)));wm.updateViewLayout(panel,lp);return true;}
-   if((e.getAction()==MotionEvent.ACTION_UP||e.getAction()==MotionEvent.ACTION_CANCEL)&&moved){prefs.unregisterOnSharedPreferenceChangeListener(PerfService.this);prefs.edit().putBoolean("centered",false).putInt("x",lp.x).putInt("y",lp.y).commit();prefs.registerOnSharedPreferenceChangeListener(PerfService.this);return true;}return true;
+   if((e.getAction()==MotionEvent.ACTION_UP||e.getAction()==MotionEvent.ACTION_CANCEL)&&moved){savePosition();return true;}return true;
   }});
   wm.addView(panel,lp);
  }
@@ -213,6 +229,7 @@ public final class PerfService extends AccessibilityService implements SharedPre
  }catch(Exception failure){rootFailed();return -1;}}
  @Override public void onSharedPreferenceChanged(SharedPreferences p,String key){
   if(dead)return;
+  if("position_locked".equals(key)){updatePositionLock();return;}
   if(AppLanguage.KEY.equals(key)){rebuild();return;}
   generation++;resetSample=true;warmups=0;autoChecked=false;ui.removeCallbacks(tick);
   if(key.equals("gpu")&&!enabled("gpu"))worker.execute(adbBridge::stopGpu);
@@ -230,6 +247,7 @@ public final class PerfService extends AccessibilityService implements SharedPre
   out.println("accessibility: "+AccessibilityRecovery.diagnostics());
   if(prefs==null)return;
   out.println("settings: intervalMs="+interval()+" language="+AppLanguage.choice(this));
+  if(lp!=null)out.println("overlay: locked="+positionLocked()+" x="+lp.x+" y="+lp.y+" width="+lp.width+" height="+lp.height+" flags="+lp.flags);
   for(String key:new String[]{"cpu","ram","gpu","net","battery"}){
    int reason=MetricAvailability.reason(key),source=MetricAvailability.source(key);
    TextView value=values.get(key);

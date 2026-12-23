@@ -25,6 +25,7 @@
  <string name="capsule_background">Capsule background</string>
  <string name="open_accessibility">Open accessibility settings</string>
  <string name="center_top">Center at top</string>
+ <string name="position_locked">Lock position · touch through</string>
  <string name="language">Language</string>
  <string name="language_english" translatable="false">English</string>
  <string name="language_chinese" translatable="false">中文</string>

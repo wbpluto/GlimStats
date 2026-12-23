@@ -145,6 +145,19 @@ public final class LanguageProbe extends Instrumentation {
     eq(((android.view.WindowManager.LayoutParams)get(service,"lp")).y,50,"manual position retained");
     prefs.edit().putBoolean("centered",true).remove("x").remove("y").commit();
     eq(((android.view.WindowManager.LayoutParams)get(service,"lp")).y,0,"center reset has zero margin");
+    android.view.WindowManager.LayoutParams position=(android.view.WindowManager.LayoutParams)get(service,"lp");
+    long generation=(Long)get(service,"generation");Object originalPanel=get(service,"panel");int x=position.x,y=position.y;
+    prefs.edit().putBoolean("position_locked",true).commit();
+    check((position.flags&android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE)!=0,"locked window passes touch to other windows");
+    check(get(service,"panel")==originalPanel&&(Long)get(service,"generation")==generation,"lock does not rebuild or reset sampling");
+    check(!prefs.getBoolean("centered",true)&&prefs.getInt("x",-1)==x&&prefs.getInt("y",-1)==y,"lock persists the current absolute position");
+    android.view.MotionEvent motion=android.view.MotionEvent.obtain(0,0,android.view.MotionEvent.ACTION_MOVE,100,100,0);
+    ((View)get(service,"panel")).dispatchTouchEvent(motion);motion.recycle();
+    check(position.x==x&&position.y==y,"locked overlay ignores an in-flight drag");
+    rebuild.invoke(service);position=(android.view.WindowManager.LayoutParams)get(service,"lp");
+    check(position.x==x&&position.y==y&&(position.flags&android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE)!=0,"lock and coordinates survive rebuild");
+    prefs.edit().putBoolean("position_locked",false).commit();
+    check((position.flags&android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE)==0,"unlock restores dragging");
     prefs.edit().putString(AppLanguage.KEY,"zh").commit();
     eq(((TextView)((ViewGroup)get(service,"panel")).getChildAt(0)).getText().toString(),"电量 无电池","service preference listener updates cached state");
     service.onConfigurationChanged(new Configuration(base.getResources().getConfiguration()));
@@ -200,6 +213,11 @@ public final class LanguageProbe extends Instrumentation {
     for(int label:new int[]{R.string.cpu_usage,R.string.ram_usage,R.string.gpu_usage,R.string.network_speed,R.string.battery_level})
      check(findSwitch(metrics,activity.getString(label))!=null,"metric belongs to group");
     check(findText(display,activity.getString(R.string.appearance))&&findText(display,activity.getString(R.string.update_interval))&&findText(display,activity.getString(R.string.center_top)),"display groups style interval and position");
+    android.widget.Switch lock=findSwitch(display,activity.getString(R.string.position_locked));
+    check(lock!=null,"localized compact lock switch belongs to Display");
+    boolean previous=lock.isChecked();lock.performClick();
+    check(activity.getSharedPreferences("monitor",0).getBoolean("position_locked",false)!=previous,"lock switch persists selection");
+    lock.performClick();
     java.lang.reflect.Method render=MainActivity.class.getDeclaredMethod("renderAccessibility",boolean.class);render.setAccessible(true);
     render.invoke(activity,false);
     check(findText(section,activity.getString(R.string.accessibility_reason)),"reason outside button");

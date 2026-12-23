@@ -19,6 +19,7 @@ Download **GlimStats-1.7.4-universal.apk** from Releases. One APK supports Andro
 - English and Chinese. First launch selects the system language; your later choice is saved. English is the fallback.
 - Whole metric items wrap evenly into rows only when the capsule no longer fits the screen.
 - Drag to position, or center at the top with zero top margin.
+- In the 1.7.5 source, **Display → Lock position · touch through** freezes the current position and lets taps and swipes reach the app underneath. Switch it off to drag again; **Center at top** remains available while locked. The published 1.7.4 APK does not include this switch.
 - Refresh every 1, 5, 10 or 30 seconds; optional capsule, opacity and fixed 3 px text outline.
 - Screen off pauses sampling. Waking requests an immediate refresh; CPU/network need a second sample, and GPU traces need their measurement window.
 - Each metric shows its actual source or a short unavailable reason in settings.
@@ -39,6 +40,8 @@ python3 tools/activate-adb.py --serial YOUR_ADB_SERIAL
 ```
 
 The optional [administrator collector](bridge/README.md) is for devices that already have the necessary Root environment. It does not grant Root to an ordinary app.
+
+A system policy that denies all network access to GlimStats can also block its local pairing connection. The app does not bypass that policy or request unrelated privileges. An already-authorized computer can still start the helper over wireless ADB; local pairing remains unavailable until the system restriction is removed.
 
 ## Compatibility and validation
 
@@ -81,6 +84,8 @@ python3 tools/test-layout-device.py --serial YOUR_ADB_SERIAL --probe collector
 ```
 
 Available probes: `layout`, `language`, `collector`, `wireless`, `recovery`, `compatibility`, `gpu-load`. The `compatibility` probe grants DUMP only to its disposable test package; do not treat it as proof of ordinary app access. The GPU load probe runs a finite graphics workload. Local evidence stays under ignored `records/`.
+
+The additional `touch` probe supplies a temporary receiver for host-driven touch-through assertions. It waits up to 180 seconds for a `touch-stop` marker in its external files directory. See [1.7.5 position-lock validation](docs/POSITION-LOCK.md).
 
 ## License
 

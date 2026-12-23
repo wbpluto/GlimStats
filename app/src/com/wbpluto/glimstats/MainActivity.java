@@ -195,6 +195,7 @@ public final class MainActivity extends Activity {
   heading(style,getString(R.string.overlay_opacity));choices(style,"opacity",new int[]{25,50,75,100},100,1000,R.string.percent);
   toggle(style,"outline",getString(R.string.text_outline),false);
   toggle(style,"capsule",getString(R.string.capsule_background),true);
+  toggle(style,"position_locked",getString(R.string.position_locked),false);
   Button reset=new Button(this);reset.setText(getString(R.string.center_top));reset.setOnClickListener(v->prefs.edit().putBoolean("centered",true).remove("x").remove("y").apply());style.addView(reset);
   Button exit=new Button(this);exit.setText(R.string.exit);exit.setOnClickListener(v->AppRunState.exit(this));layout.addView(exit);
   TextView exitHelp=new TextView(this);exitHelp.setText(R.string.exit_help);exitHelp.setTextSize(14);layout.addView(exitHelp);

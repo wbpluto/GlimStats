@@ -12,7 +12,7 @@ from datetime import datetime
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--serial', required=True)
-parser.add_argument('--probe', choices=['layout', 'language', 'compatibility', 'collector', 'gpu-load', 'wireless', 'recovery'], default='layout')
+parser.add_argument('--probe', choices=['layout', 'language', 'compatibility', 'collector', 'gpu-load', 'wireless', 'recovery', 'touch'], default='layout')
 parser.add_argument('--output', help='Evidence directory relative to project records/')
 parser.add_argument('--wireless-connect-port', type=int, default=0, help='Optional same-device TLS endpoint; unpaired test identity must be rejected')
 args = parser.parse_args()
@@ -33,7 +33,7 @@ if not os.environ.get('JAVA_HOME') and Path('/opt/homebrew/opt/openjdk@17/bin/ja
     jdk = Path('/opt/homebrew/opt/openjdk@17/bin')
 adb = ['adb', '-s', args.serial]
 package = 'com.wbpluto.glimstats.layouttest'
-probe = {'language':'LanguageProbe','layout':'LayoutProbe','compatibility':'CompatibilityProbe','collector':'CollectorProbe','gpu-load':'GpuLoadProbe','wireless':'WirelessProbe','recovery':'RecoveryProbe'}[args.probe]
+probe = {'language':'LanguageProbe','layout':'LayoutProbe','compatibility':'CompatibilityProbe','collector':'CollectorProbe','gpu-load':'GpuLoadProbe','wireless':'WirelessProbe','recovery':'RecoveryProbe','touch':'TouchProbe'}[args.probe]
 
 def run(*command, **kwargs):
     return subprocess.run(list(map(str, command)), check=True, **kwargs)
@@ -51,6 +51,7 @@ manifest.write_text(f'''<manifest xmlns:android="http://schemas.android.com/apk/
 <service android:name="com.wbpluto.glimstats.PerfService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true"><intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter><meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility"/></service>
 <receiver android:name="com.wbpluto.glimstats.RecoveryReceiver" android:exported="false"/>
 {'<activity android:name="com.wbpluto.glimstats.GpuLoadProbe$LoadActivity" android:exported="false"/>' if args.probe == 'gpu-load' else ''}
+{'<activity android:name="com.wbpluto.glimstats.TouchProbe$Target" android:exported="false"/>' if args.probe == 'touch' else ''}
 </application>
 <instrumentation android:name="com.wbpluto.glimstats.{probe}" android:targetPackage="{package}"/>
 </manifest>''')
@@ -125,10 +126,10 @@ try:
         result = run(*adb, 'shell', 'am', 'instrument', '-w', *extra, package+'/com.wbpluto.glimstats.'+probe, capture_output=True, text=True)
     (build/'results.txt').write_text(result.stdout+result.stderr)
     print(result.stdout)
-    expected = {'language':'PASS: language checks','layout':'PASS: 120 device layout cases','compatibility':'PASS: compatibility probe','collector':'PASS: collector checks','gpu-load':'PASS: GPU workload','wireless':'PASS: wireless checks','recovery':'PASS: recovery checks'}[args.probe]
+    expected = {'language':'PASS: language checks','layout':'PASS: 120 device layout cases','compatibility':'PASS: compatibility probe','collector':'PASS: collector checks','gpu-load':'PASS: GPU workload','wireless':'PASS: wireless checks','recovery':'PASS: recovery checks','touch':'PASS: touch receiver completed'}[args.probe]
     if expected not in result.stdout:
         raise RuntimeError('Device validation failed; see results.txt')
-    if args.probe in ('language','layout'):
+    if args.probe in ('language','layout','touch'):
         run(*adb, 'pull', '/sdcard/Android/data/'+package+'/files', build/'renders')
 finally:
     if args.probe == 'collector':
