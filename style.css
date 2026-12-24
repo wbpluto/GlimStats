@@ -38,7 +38,7 @@ h1 span{color:#1a73e8}
 .preview[data-scene=video] .scene-video{opacity:1}
 .preview[data-playing=false] .scene img{animation-play-state:paused}
 @keyframes scene-drift{from{transform:scale(1)}to{transform:scale(1.06) translateY(-1%)}}
-.overlay{position:absolute;z-index:2;top:9px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 14px);font-size:11px;line-height:1.35;font-weight:500;background:#0c131eea;border:1px solid #596577;padding:5px 10px;border-radius:20px;color:#aebdcc;font-variant-numeric:tabular-nums;box-shadow:0 2px 8px #0003}
+.overlay{position:absolute;z-index:2;top:9px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 14px);font-size:11px;line-height:1.35;font-weight:500;background:rgba(12,19,30,.5);border:1px solid #596577;padding:5px 10px;border-radius:20px;color:#aebdcc;font-variant-numeric:tabular-nums;box-shadow:0 2px 8px #0003}
 .metric-row{display:flex;justify-content:center;gap:3px 7px;flex-wrap:wrap}
 .metric-row+.metric-row{margin-top:2px}
 .metric-row>span{white-space:nowrap;max-width:100%}
