@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+<defs>
+<linearGradient id="sky" x2="0" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#182e67"/><stop offset=".48" stop-color="#ba7b94"/><stop offset=".7" stop-color="#ffc798"/></linearGradient>
+<linearGradient id="road" x2="0" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#354568"/><stop offset="1" stop-color="#121f3c"/></linearGradient>
+<linearGradient id="car" x2="0" y2="1"><stop stop-color="#73ddff"/><stop offset=".6" stop-color="#268bea"/><stop offset="1" stop-color="#1250a8"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h800v600H0z"/>
+<circle cx="588" cy="205" r="63" fill="#ffce9f"/>
+<path d="m0 246 92-89 88 91 111-92 96 98 92-67 84 68 91-71 146 91v120H0Z" fill="#53618a"/>
+<path d="m0 291 88-45 79 52 96-65 72 52 106-23 142 30 101-49 116 42v155H0Z" fill="#304564"/>
+<path d="M0 334h800v266H0z" fill="#274b54"/>
+<path d="M421 306c-22 71-94 111-192 154L0 600h800L565 456c-77-44-129-89-129-150Z" fill="url(#road)"/>
+<path d="M420 310c-22 80-149 167-382 290M438 311c12 80 134 164 328 289" stroke="#eaf0fb" stroke-width="6"/>
+<path d="M414 326c-25 93-163 174-314 256M444 326c29 92 150 180 247 235" stroke="#ff857e" stroke-width="7" stroke-dasharray="25 22"/>
+<path d="m428 331-2 18m-6 15-13 26m-22 23-36 37m-34 26-88 73m201-185 10 24m13 21 30 36m29 32 87 88" stroke="#d1dbee" stroke-width="5"/>
+<path d="M0 390h88m-63 44h91M690 391h110m-83 54h83M0 518h50m702 6h48" stroke="#8ad5c0" stroke-width="3" opacity=".5"/>
+<g transform="translate(479 353) scale(.3)"><rect width="122" height="64" rx="14" fill="#ffbd58"/><path d="m18 0 15-38h60l15 38" fill="#193a57" stroke="#ffd684" stroke-width="10"/><path d="M8 45h27m52 0h27" stroke="#ff5656" stroke-width="12"/></g>
+<ellipse cx="410" cy="527" rx="119" ry="22" fill="#08132c" opacity=".65"/>
+<path d="m309 454 24-68q5-14 22-16h99q17 2 22 16l24 68 9 58q-4 15-20 15H322q-16-1-20-15Z" fill="url(#car)"/>
+<path d="m335 444 16-53h107l17 53Z" fill="#102e50" stroke="#90e8ff" stroke-width="3"/>
+<path d="m354 397-10 39h23l12-39Z" fill="#537798"/>
+<path d="M312 466h188v13H312z" fill="#1c4a79"/>
+<path d="M319 488h49m73 0h51" stroke="#ff676d" stroke-width="9"/>
+<path d="M345 514h125" stroke="#071a36" stroke-width="8"/>
+<path d="m311 505 4 24h23l-1-15m141-9-4 24h-23l1-15" fill="#0b1426"/>
+</svg>
