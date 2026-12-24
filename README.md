@@ -6,7 +6,7 @@ A small Android performance overlay for CPU, RAM, GPU activity, network speed an
 
 ## Install
 
-Download **GlimStats-1.7.4-universal.apk** from Releases. One APK supports Android 8.0 and later on phones, tablets and Android TV. It contains Java/Dex code and platform resources, with no native libraries or ABI split: ARM, ARM64, x86 and x86_64 do not need separate downloads. Form-factor and ABI compatibility is not a claim that every device has been tested.
+Download **GlimStats-1.7.6-universal.apk** from Releases. One APK supports Android 8.0 and later on phones, tablets and Android TV. It contains Java/Dex code and platform resources, with no native libraries or ABI split: ARM, ARM64, x86 and x86_64 do not need separate downloads. Form-factor and ABI compatibility is not a claim that every device has been tested.
 
 1. Install the APK and open GlimStats.
 2. Enable **GlimStats accessibility** when prompted. The overlay appears automatically. The service does not read screen content or subscribe to UI events.
@@ -19,7 +19,7 @@ Download **GlimStats-1.7.4-universal.apk** from Releases. One APK supports Andro
 - English and Chinese. First launch selects the system language; your later choice is saved. English is the fallback.
 - Whole metric items wrap evenly into rows only when the capsule no longer fits the screen.
 - Drag to position, or center at the top with zero top margin.
-- In the 1.7.5 source, **Display → Lock position · touch through** freezes the current position and lets taps and swipes reach the app underneath. Switch it off to drag again; **Center at top** remains available while locked. The published 1.7.4 APK does not include this switch.
+- **Display → Lock position · touch through** freezes the current position and lets taps and swipes reach the app underneath. Switch it off to drag again; **Center at top** remains available while locked.
 - Refresh every 1, 5, 10 or 30 seconds; optional capsule, opacity and fixed 3 px text outline.
 - Screen off pauses sampling. Waking requests an immediate refresh; CPU/network need a second sample, and GPU traces need their measurement window.
 - Each metric shows its actual source or a short unavailable reason in settings.
@@ -41,7 +41,7 @@ python3 tools/activate-adb.py --serial YOUR_ADB_SERIAL
 
 The optional [administrator collector](bridge/README.md) is for devices that already have the necessary Root environment. It does not grant Root to an ordinary app.
 
-A system policy that denies all network access to GlimStats can also block its local pairing connection. In the 1.7.6 source, a failed local connection offers **App network settings**: allow network access for GlimStats if blocked, return and retry setup. The app opens its own data/network settings, with app details as a fallback. It cannot silently override a user or administrator policy; no new permission or background listener is added. The global network protection can remain on. Connection timeouts can also mean wireless debugging is off or its port changed, so the message does not claim a firewall was detected. See [network-access validation](docs/NETWORK-ACCESS.md).
+A system policy that denies all network access to GlimStats can also block its local pairing connection. In 1.7.6, a failed local connection offers **App network settings**: allow network access for GlimStats if blocked, return and retry setup. The app opens its own data/network settings, with app details as a fallback. It cannot silently override a user or administrator policy; no new permission or background listener is added. The global network protection can remain on. Connection timeouts can also mean wireless debugging is off or its port changed, so the message does not claim a firewall was detected. See [network-access validation](docs/NETWORK-ACCESS.md).
 
 ## Compatibility and validation
 

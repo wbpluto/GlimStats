@@ -1,6 +1,6 @@
 # GlimStats 1.7.5 position-lock validation
 
-This is a locally built and deployed update; the published release remains 1.7.4.
+These checks cover the 1.7.5 implementation, included in release 1.7.6. The subsequent pairing fix is documented in NETWORK-ACCESS.md.
 
 **Display → Lock position · touch through** saves the current position and makes the accessibility overlay non-touchable. Taps and swipes are delivered to the window underneath. Turning the switch off restores dragging. The selection survives a window rebuild and application update. The existing Center at top button still explicitly repositions the overlay.
 

@@ -1,4 +1,16 @@
-# GlimStats 1.7.4 validation
+# GlimStats 1.7.6 validation
+
+Version 1.7.6/code27 includes position locking and touch-through from 1.7.5, plus guidance and a system-settings shortcut for failed local wireless activation. The universal APK is 271,556 bytes with verified v2/v3 signatures; minimum API 26 and compile/target API 28 are unchanged.
+
+- 117 host checks and 73 translation checks passed; 193 language/settings checks and 41 final wireless checks passed on the existing phone test ROM.
+- Actual in-app pairing and app-started collection succeeded after allowing network access only for GlimStats through system settings. Global protection remained enabled. Saved identity restored readings on reopening in 3,982 ms; final APK upgrade recovery took 4,915 ms.
+- Language checks preceded a final two-line stale-hint cleanup; final wireless checks and upgrade recovery used the final APK.
+- The same APK was subsequently installed over 1.7.4 on an Android 8.1/API 27 speaker. Its installed hash matched; the overlay, bound accessibility service and changing CPU/RAM/GPU/network readings were verified. Accessibility and static screensaver configuration remained unchanged.
+- Real touch-through and screen-off/wake checks were performed for 1.7.5; see [position-lock validation](POSITION-LOCK.md). Pairing behavior and limitations are detailed in [network-access validation](NETWORK-ACCESS.md).
+
+No reboot or long-term performance test was performed for this release. Historical multi-device checks below apply to 1.7.4, not new 1.7.6 regression coverage. No new SDK, NDK or emulator was downloaded.
+
+## Historical 1.7.4 validation
 
 Validated on 2026-12-11 (Asia/Singapore). This is a record of completed checks, not a guarantee of every Android device or driver.
 
