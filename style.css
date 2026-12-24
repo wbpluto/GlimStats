@@ -72,7 +72,6 @@ h1 span{color:#1a73e8}
 .fact{padding:0 25px;border-left:1px solid #e8eaed}
 .fact:first-child{padding-left:0;border:0}
 .fact strong{display:block;font-size:27px;font-weight:600;letter-spacing:-1px;color:#1a73e8}
-.fact:nth-child(2) strong{color:#c5221f}
 .fact:nth-child(3) strong{color:#188038}
 .fact span{font-size:13px;color:#5f6368}
 .section{padding:54px 0}
